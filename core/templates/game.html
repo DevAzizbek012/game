@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOMBIE CITY | Survival FPS</title>
+    <link rel="stylesheet" href="{% static 'core/css/game.css' %}">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="ui-container">
+        <div id="crosshair"></div>
+
+        <div id="hud">
+            <div class="hud-item">
+                <span class="label">HEALTH</span>
+                <div class="bar-container">
+                    <div id="health-bar" style="width: 100%;"></div>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span class="label">AMMO</span>
+                <div id="ammo-count">30 / 90</div>
+            </div>
+            <div class="hud-item">
+                <span class="label">MONEY</span>
+                <div id="money-count" style="color: #00ff88;">$0</div>
+            </div>
+            <div id="shop-prompt" style="display:none; color: #ffff00; margin-left: 20px;">PRESS B TO BUY WEAPON ($500)
+            </div>
+        </div>
+    </div>
+
+    <div id="menu">
+        <h1>ZOMBIE CITY</h1>
+        <p>SURVIVE THE NIGHT</p>
+        <div class="mode-select">
+            <button id="day-btn" class="mode-btn">DAY MODE</button>
+            <button id="night-btn" class="mode-btn active">NIGHT MODE</button>
+        </div>
+        <p class="controls">WASD: Move | MOUSE: Aim | CLICK: Shoot | R: Reload</p>
+        <button id="start-btn">PLAY</button>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <script type="module" src="{% static 'core/js/main.js' %}"></script>
+</body>
+
+</html>
